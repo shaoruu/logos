@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mac Logo Maker</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">macOS icon generator</p>
+        <h1 id="page-title">Turn a square icon into a Mac logo.</h1>
+        <p class="intro">
+          Upload a full square image and export it through the macOS 1024px
+          rounded rectangle template.
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Icon generator">
+        <form class="panel controls" id="controls">
+          <label class="dropzone" for="icon-upload">
+            <span class="dropzone-title">Drop your icon here</span>
+            <span class="dropzone-copy">PNG, JPG, SVG, or WebP. Square images work best.</span>
+            <input id="icon-upload" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+          </label>
+
+          <div class="field">
+            <label for="background-color">Background fill</label>
+            <input id="background-color" type="color" value="#ffffff" />
+          </div>
+
+          <label class="switch">
+            <input id="transparent-background" type="checkbox" checked />
+            <span>Keep uploaded transparency</span>
+          </label>
+
+          <label class="switch">
+            <input id="include-shadow" type="checkbox" checked />
+            <span>Include standard macOS shadow</span>
+          </label>
+
+          <div class="spec-card" aria-label="Template specifications">
+            <strong>Template</strong>
+            <dl>
+              <div>
+                <dt>Canvas</dt>
+                <dd>1024 x 1024</dd>
+              </div>
+              <div>
+                <dt>Icon body</dt>
+                <dd>824 x 824</dd>
+              </div>
+              <div>
+                <dt>Padding</dt>
+                <dd>100px</dd>
+              </div>
+              <div>
+                <dt>Radius</dt>
+                <dd>185.4px</dd>
+              </div>
+            </dl>
+          </div>
+        </form>
+
+        <section class="panel preview-panel" aria-label="Preview">
+          <div class="preview-shell">
+            <canvas id="preview-canvas" width="1024" height="1024" aria-label="Generated Mac logo preview"></canvas>
+          </div>
+
+          <p class="status" id="status">Upload a square icon to start.</p>
+
+          <div class="actions">
+            <button class="button primary" id="download-png" type="button" disabled>
+              Download 1024 PNG
+            </button>
+            <button class="button secondary" id="download-iconset" type="button" disabled>
+              Download iconset ZIP
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
